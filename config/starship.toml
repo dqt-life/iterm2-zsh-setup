@@ -1,0 +1,38 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+
+add_newline = true
+command_timeout = 800
+palette = "mocha"   # khóa cấp cao nhất: phải đứng TRƯỚC mọi [bảng]
+
+format = """
+$directory$git_branch$git_status$nodejs$python$golang$rust$cmd_duration
+$character"""
+
+[directory]
+truncation_length = 4
+truncate_to_repo = true
+style = "bold blue"
+
+[git_branch]
+symbol = " "
+style = "bold mauve"
+format = "[$symbol$branch]($style) "
+
+[git_status]
+style = "bold yellow"
+
+[cmd_duration]
+min_time = 2000
+format = "took [$duration](bold peach) "
+
+[character]
+success_symbol = "[❯](bold green)"
+error_symbol = "[❯](bold red)"
+
+[palettes.mocha]
+blue = "#89b4fa"
+mauve = "#cba6f7"
+yellow = "#f9e2af"
+peach = "#fab387"
+green = "#a6e3a1"
+red = "#f38ba8"
